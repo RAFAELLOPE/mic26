@@ -49,6 +49,20 @@ class STN_DenseNet(nn.Module):
             nn.Linear(32, 3*4)
         )
 
+        # Initialize the weights/bias with kaimin normal
+        nn.init.kaiming_normal_(self.localization_net[0].weight,
+                                nonlinearity='relu')
+        nn.init.zeros_(self.localization_net[0].bias)
+
+        nn.init.kaiming_normal_(self.localization_net[3].weight,
+                                nonlinearity='relu')
+        nn.init.zeros_(self.localization_net[3].bias)
+
+        nn.init.kaiming_normal_(self.fc_loc[0].weight,
+                                nonlinearity='relu')
+        nn.init.zeros_(self.fc_loc[0].bias)
+        
+
         # Initialize the weights/bias with identity transformation
         self.fc_loc[2].weight.data.zero_()
         self.fc_loc[2].bias.data.copy_(
@@ -66,11 +80,13 @@ class STN_DenseNet(nn.Module):
         # align_corners=True
         grid = F.affine_grid(
             theta, 
-            x.size()
+            x.size(),
+            align_corners=True
         )
         x = F.grid_sample(
             x, 
-            grid
+            grid,
+            align_corners=True
         )
 
         return x

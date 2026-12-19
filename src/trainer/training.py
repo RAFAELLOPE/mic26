@@ -69,6 +69,7 @@ class Experiment:
 
         # Set loss function
         self.loss_function = torch.nn.BCEWithLogitsLoss()
+        # self.loss_function = torch.nn.BCELoss()
 
         # Set Optimizer
         self.optimizer = torch.optim.Adam(

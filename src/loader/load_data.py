@@ -37,7 +37,7 @@ class PDLoader:
                 data_dicts.append(
                     {
                         "image" : img,
-                        "label": i
+                        "label": i,
                     }
                 )
                 
@@ -48,7 +48,7 @@ class PDLoader:
         self.transforms = Compose([
             LoadImaged(keys=["image"]),
             EnsureChannelFirstd(keys=["image"]),
-            Lambdad(keys=["image"], func=lambda x: torch.nan_to_num(x, nan=0.0)),
+            # Lambdad(keys=["image"], func=lambda x: torch.nan_to_num(x, nan=0.0)),
             Orientationd(keys=["image"], axcodes="RAS"),
             NormalizeIntensityd(keys=["image"]),
             Resized(keys=["image"], spatial_size=(128, 128, 128)),
